@@ -56,7 +56,6 @@
     <string name="notif_power_out">Daya Keluar</string>
     <string name="notif_screen_on">Layar aktif</string>
     <string name="notif_screen_off">Layar mati</string>
-    <string name="notif_deep_sleep">Deep sleep</string>
     <string name="unit_sec">d</string>
     <string name="unit_min">m</string>
     <string name="unit_hour">j</string>
