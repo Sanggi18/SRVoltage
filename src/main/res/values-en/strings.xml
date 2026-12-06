@@ -56,7 +56,6 @@
     <string name="notif_power_out">Power Out</string>
     <string name="notif_screen_on">Screen on</string>
     <string name="notif_screen_off">Screen off</string>
-    <string name="notif_deep_sleep">Deep sleep</string>
     <string name="unit_sec">s</string>
     <string name="unit_min">m</string>
     <string name="unit_hour">h</string>
