@@ -45,9 +45,7 @@ class PowerNotificationService : Service() {
     private var screenInteractive = true
     private var screenOnMs = 0L
     private var screenOffMs = 0L
-    private var deepSleepMs = 0L
     private var lastElapsedMs = 0L
-    private var lastUptimeMs = 0L
     private var wasCharging: Boolean? = null
 
     private val stateReceiver = object : BroadcastReceiver() {
@@ -84,7 +82,6 @@ class PowerNotificationService : Service() {
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         screenInteractive = powerManager.isInteractive
         lastElapsedMs = SystemClock.elapsedRealtime()
-        lastUptimeMs = SystemClock.uptimeMillis()
 
         createChannel()
 
@@ -143,17 +140,13 @@ class PowerNotificationService : Service() {
     @Synchronized
     private fun flushTimeStats(wasScreenInteractive: Boolean) {
         val nowElapsed = SystemClock.elapsedRealtime()
-        val nowUptime = SystemClock.uptimeMillis()
         val elapsedDelta = (nowElapsed - lastElapsedMs).coerceAtLeast(0L)
-        val uptimeDelta = (nowUptime - lastUptimeMs).coerceAtLeast(0L)
         lastElapsedMs = nowElapsed
-        lastUptimeMs = nowUptime
 
         if (wasScreenInteractive) {
             screenOnMs += elapsedDelta
         } else {
             screenOffMs += elapsedDelta
-            deepSleepMs += (elapsedDelta - uptimeDelta).coerceAtLeast(0L)
         }
     }
 
@@ -161,9 +154,7 @@ class PowerNotificationService : Service() {
     private fun resetSessionStats() {
         screenOnMs = 0L
         screenOffMs = 0L
-        deepSleepMs = 0L
         lastElapsedMs = SystemClock.elapsedRealtime()
-        lastUptimeMs = SystemClock.uptimeMillis()
     }
 
     private fun buildNotification(batteryIntent: Intent?): Notification {
@@ -196,24 +187,20 @@ class PowerNotificationService : Service() {
         val maText = String.format(locale, "%,d mA", abs(info.current.currentMa))
         val titleParts = ArrayList<String>(3).apply {
             add(label)
-            info.battery.temperatureC?.let { add("${it.roundToInt()}Â°C") }
+            info.battery.temperatureC?.let { add("${it.roundToInt()}°C") }
             add(maText)
         }
-        val title = titleParts.joinToString(" Â· ")
+        val title = titleParts.joinToString(" · ")
 
         val voltText = String.format(locale, "%.2f V", info.battery.voltageMv / 1000f)
         val wattText = String.format(locale, "%.1f W", abs(info.current.powerMw) / 1000f)
-        val totalSessionMs = (screenOnMs + screenOffMs).coerceAtLeast(1L)
-        val deepSleepPct = String.format(locale, "%.1f%%", deepSleepMs * 100.0 / totalSessionMs)
 
         val expandedText = buildString {
-            append("${localized.getString(R.string.voltage)}: $voltText Â· $wattText")
+            append("${localized.getString(R.string.voltage)}: $voltText · $wattText")
             append('\n')
             append("${localized.getString(R.string.notif_screen_on)}: ${formatDuration(screenOnMs, localized)}")
             append('\n')
             append("${localized.getString(R.string.notif_screen_off)}: ${formatDuration(screenOffMs, localized)}")
-            append('\n')
-            append("${localized.getString(R.string.notif_deep_sleep)}: ${formatDuration(deepSleepMs, localized)} ($deepSleepPct)")
         }
 
         val openAppIntent = Intent(this, MainActivity::class.java).apply {
