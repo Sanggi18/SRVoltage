@@ -24,7 +24,7 @@ Get the latest APK from [Releases](../../releases):
 
 | Build | Target Devices |
 | :--- | :--- |
-| `arm64-v8a` | Most modern phones (Recommended) |
+| `arm64-v8a` | Most modern Android phones (Recommended) |
 | `armeabi-v7a` | Older 32-bit ARM devices |
 | `universal` | Works on all supported ABIs |
 
