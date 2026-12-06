@@ -1,2 +1,28 @@
-# SRVoltage
-SRVoltage - Check Battery Input &amp; Output
+# SRVoltage - Check Input & Output Charger
+
+A lightweight, 100% offline Android real-time battery current, voltage, power, and device info monitor built with Kotlin and Material 3 (Jetpack Compose).
+
+## Features
+
+- **Real-Time Power Monitor** — Live current (`mA`), power (`W`), voltage (`V`), temperature (`°C`), battery health, capacity, and estimated energy (`Wh`) with Min/Max tracking (tap Min/Max cards to reset).
+- **Persistent Status Bar Notification** — Live current & temperature in a compact status bar summary, with expanded voltage + Screen On / Screen Off / Deep Sleep duration breakdown.
+- **Optional SuperUser Mode** — Uses `su` to read kernel battery sysfs & voltage/current nodes directly for higher accuracy on supported rooted devices; works out of the box without root.
+- **Hardware & System Info** — Reads SoC vendor/model, Android version, build ID, and kernel version offline without lookup tables or internet access.
+- **Material 3 & Localization** — Dynamic wallpaper colors on Android 12+, Follow System / Light / Dark themes, and Follow System / Indonesian / English language switch.
+- **Ultra-Lightweight & Private** — Sub-1 MB APK, zero internet permission, zero analytics, zero ads.
+
+## Download
+
+Get the latest APK from [Releases](../../releases):
+
+| Build | Target Devices |
+| :--- | :--- |
+| `arm64-v8a` | Most modern Android phones (Recommended) |
+| `armeabi-v7a` | Older 32-bit ARM devices |
+| `universal` | Works on all supported ABIs |
+
+**Requirements:** Android 7.0 (API 24) or higher.
+
+## License
+
+© 2026 SRVoltage
