@@ -7,7 +7,7 @@ A lightweight, 100% offline Android real-time battery current, voltage, power, a
 
 ## Screenshots
 
-![SRVoltage home screen](screenshots/home.jpg)
+![SRVoltage home screen](screenshots/home.webp)
 
 ## Features
 
